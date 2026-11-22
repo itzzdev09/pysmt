@@ -64,7 +64,7 @@ def _find_library_or_bundled_yices(name: str) -> Optional[str]:
 ctypes.util.find_library = _find_library_or_bundled_yices
 try:
     import yices_api  # type: ignore[import]
-except ImportError:
+except Exception:  # yices_api raises its own YicesAPIException when libyices is missing
     raise SolverAPINotFound
 finally:
     ctypes.util.find_library = _find_library
