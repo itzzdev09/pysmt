@@ -32,8 +32,8 @@ Change Log
   pip can upgrade or uninstall. The options ``--bindings-path``,
   ``--env`` and ``--powershell`` have been removed. Use ``--target DIR``
   to install the solvers into a directory of your choice. ``--install-path``
-  is only used to download and build MathSAT, OptiMathSAT, Yices and
-  PicoSAT (#867).
+  is only used to download and build MathSAT, OptiMathSAT and PicoSAT
+  (#867, #868).
 
 * pySMT no longer depends on setuptools (#867).
 
@@ -59,6 +59,13 @@ Change Log
 * Boolector upgraded to 3.2.4 and installed from the ``pyboolector`` wheels
   on PyPI instead of being built from source. PyPI has no Windows wheels,
   so on Windows pip builds it from the source distribution (#867).
+
+* Yices upgraded to 2.6.5 and installed from wheels instead of being built
+  with make, so it no longer needs a compiler, gperf or autoconf.
+  ``pysmt-install --yices`` installs the ``yices`` 1.1.6 Python API and
+  the ``yices-solver`` package, which bundles ``libyices``. pySMT loads the
+  bundled library only when no ``libyices`` is installed in the system
+  (#868).
 
 **Bugfix**:
 

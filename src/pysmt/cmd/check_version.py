@@ -39,11 +39,6 @@ def check_version(module):
             import picosat  # type: ignore[import]
 
             version = picosat.picosat_version()
-
-        elif module == "yices":
-            import yices_api  # type: ignore[import]
-
-            version = yices_api.yices_python_version
         else:
             print("Invalid argument '%s'" % module)
             exit(-2)

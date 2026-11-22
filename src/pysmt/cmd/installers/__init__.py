@@ -15,6 +15,5 @@
 from pysmt.cmd.installers.msat import MSatInstaller
 from pysmt.cmd.installers.optimsat import OptiMSatInstaller
 from pysmt.cmd.installers.pico import PicoSATInstaller
-from pysmt.cmd.installers.yices import YicesInstaller
 
-__all__ = ["MSatInstaller", "OptiMSatInstaller", "PicoSATInstaller", "YicesInstaller"]
+__all__ = ["MSatInstaller", "OptiMSatInstaller", "PicoSATInstaller"]

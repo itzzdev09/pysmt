@@ -204,13 +204,13 @@ will install MathSAT 5.
 ``pysmt-install`` installs the solvers into the Python interpreter that
 runs it (e.g., the active virtual environment). It uses ``pip`` from that
 interpreter, or ``uv pip`` when ``pip`` is not available (as in
-environments created by uv). Z3, cvc5, Boolector and CUDD are installed
-as regular packages, so they can be upgraded or removed with the same
-tool (e.g., ``pip uninstall z3-solver``). If you
+environments created by uv). Z3, cvc5, Yices, Boolector and CUDD are
+installed as regular packages, so they can be upgraded or removed with
+the same tool (e.g., ``pip uninstall z3-solver``). If you
 cannot write to the environment, ``--target DIR`` installs the solvers
 into ``DIR``, which you then need to add to your ``PYTHONPATH``, and
 ``pysmt-install --check --target DIR`` checks the solvers in ``DIR``.
-MathSAT, OptiMathSAT, Yices and PicoSAT are downloaded and built in the
+MathSAT, OptiMathSAT and PicoSAT are downloaded and built in the
 ``.smt_solvers`` folder in your home directory (see ``--install-path``)
 before being installed. If you have multiple versions of Python in your
 system, we recommend the following syntax to run pysmt-install:
@@ -219,13 +219,17 @@ system, we recommend the following syntax to run pysmt-install:
 
 *Note:* This script does not install required
 dependencies for building the solver (e.g., make or gcc) and has been
-tested mainly on Linux Debian/Ubuntu systems. We suggest that you
+tested mainly on Linux Debian/Ubuntu systems. Z3, cvc5 and Yices are
+installed from wheels and do not need a compiler. We suggest that you
 refer to the documentation of each solver to understand how to install
 it with its python bindings.
 
-For Yices, picosat, and CUDD, we use external wrappers:
+Yices is installed from the ``yices`` (Python API) and ``yices-solver``
+(library) packages on PyPI. A ``libyices`` installed in the system
+takes precedence over the one in ``yices-solver``.
 
-- yicespy (https://github.com/pysmt/yicespy)
+For picosat and CUDD, we use external wrappers:
+
 - repycudd (https://github.com/pysmt/repycudd)
 - pyPicoSAT (https://github.com/pysmt/pyPicoSAT)
 

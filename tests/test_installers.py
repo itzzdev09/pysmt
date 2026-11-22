@@ -3,10 +3,11 @@ import sys
 import tempfile
 from unittest import mock
 
+from pysmt.cmd import install
 from pysmt.cmd.installers import base
 from pysmt.cmd.installers.base import SolverInstaller, pip_install_command
 from pysmt.exceptions import PysmtException
-from tests import TestCase, main
+from tests import TestCase, main, skipIfSolverNotAvailable
 
 
 class TestInstallers(TestCase):
@@ -50,6 +51,39 @@ class TestInstallers(TestCase):
     def test_pip_install_command_without_pip_or_uv(self):
         with self.assertRaises(PysmtException):
             self.pip_command(False, None)
+
+    def test_install_yices_from_wheels(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            argv = ["pysmt-install", "--yices", "--confirm-agreement"]
+            with (
+                mock.patch.object(sys, "argv", argv + ["--install-path", tmp]),
+                mock.patch.object(install, "pip_install") as pip_install,
+            ):
+                install.main()
+        pip_install.assert_called_once()
+        names = [r.split("==")[0] for r in pip_install.call_args.args[0]]
+        self.assertEqual(names, ["yices", "yices-solver"])
+
+    @skipIfSolverNotAvailable("yices")
+    def test_yices_library_lookup(self):
+        from pysmt.solvers import yices
+
+        find = yices._find_library_or_bundled_yices
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "lib"))
+            for name in ["libyices.a", "libyices.so.2.6.5"]:
+                open(os.path.join(tmp, "lib", name), "w").close()
+            spec = mock.Mock(submodule_search_locations=[tmp])
+            with mock.patch.object(
+                yices.importlib.util, "find_spec", return_value=spec
+            ):
+                with mock.patch.object(yices, "_find_library", return_value=None):
+                    bundled = os.path.join(tmp, "lib", "libyices.so.2.6.5")
+                    self.assertEqual(find("yices"), bundled)
+                    self.assertIsNone(find("gmp"))
+                # A system libyices takes precedence over the bundled one
+                with mock.patch.object(yices, "_find_library", return_value="sys"):
+                    self.assertEqual(find("yices"), "sys")
 
 
 if __name__ == "__main__":

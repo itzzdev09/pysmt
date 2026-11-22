@@ -42,13 +42,13 @@ installs the MathSAT5 solver.
 ``pysmt-install`` installs the solvers into the Python interpreter that
 runs it (e.g., the active virtual environment). It uses ``pip`` from that
 interpreter, or ``uv pip`` when ``pip`` is not available (as in
-environments created by uv). Z3, cvc5, Boolector and CUDD are installed
-as regular packages, so they can be upgraded or removed with the same
-tool (e.g., ``pip uninstall z3-solver``). If you
+environments created by uv). Z3, cvc5, Yices, Boolector and CUDD are
+installed as regular packages, so they can be upgraded or removed with
+the same tool (e.g., ``pip uninstall z3-solver``). If you
 cannot write to the environment, ``--target DIR`` installs the solvers
 into ``DIR``, which you then need to add to your ``PYTHONPATH``, and
 ``pysmt-install --check --target DIR`` checks the solvers in ``DIR``.
-MathSAT, OptiMathSAT, Yices and PicoSAT are downloaded and built in the
+MathSAT, OptiMathSAT and PicoSAT are downloaded and built in the
 ``.smt_solvers`` folder in your home directory (see ``--install-path``)
 before being installed. ``pysmt-install --help`` lists all the options.
 

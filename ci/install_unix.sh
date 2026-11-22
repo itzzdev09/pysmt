@@ -59,25 +59,17 @@ PIP_INSTALL="${PYTHON} -m pip install --upgrade"
 ${PYTHON} ${DIR}/check_python_version.py "${PYTHON_VERSION}"
 
 # Install GMP for compiling mathsat bindings
-if [ "${PYSMT_SOLVER}" == "msat" ] || [ "${PYSMT_SOLVER}" == "yices" ]
+if [ "${PYSMT_SOLVER}" == "msat" ]
 then
    os_install libgmp-dev
 fi
 
 
-if [ "${PYSMT_SOLVER}" == "yices" ] || \
-   [ "${PYSMT_SOLVER}" == "btor" ] || \
+if [ "${PYSMT_SOLVER}" == "btor" ] || \
    [ "${PYSMT_SOLVER}" == "bdd" ] || \
    [ "${PYSMT_SOLVER}" == "picosat" ]
 then
     os_install swig
-fi
-
-# GPerf is needed to compile Yices
-if [ "${PYSMT_SOLVER}" == "yices" ] || [ "${PYSMT_SOLVER}" == "all" ]
-then
-    os_install gperf
-    os_install autoconf
 fi
 
 # Install dependencies

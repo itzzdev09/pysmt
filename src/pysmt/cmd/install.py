@@ -23,7 +23,6 @@ from pysmt.cmd.installers import (
     MSatInstaller,
     OptiMSatInstaller,
     PicoSATInstaller,
-    YicesInstaller,
 )
 from pysmt.cmd.installers.base import installed_version, pip_install, site_dir
 from pysmt.environment import get_env
@@ -44,7 +43,7 @@ SOLVERS = [
     BuildSolver("msat", MSatInstaller, "5.6.16", {}),
     PipSolver("cvc5", "cvc5", ["cvc5==1.4.2"]),
     PipSolver("z3", "z3-solver", ["z3-solver==5.4.1.0"]),
-    BuildSolver("yices", YicesInstaller, "2.6.4", {"yices_api_version": "1.1.5"}),
+    PipSolver("yices", "yices-solver", ["yices==1.1.6", "yices-solver==2.6.5.post24"]),
     PipSolver("btor", "pyboolector", ["pyboolector==3.2.4.38488416565"]),
     BuildSolver(
         "picosat", PicoSATInstaller, "965", {"pypicosat_minor_version": "1708010052"}
